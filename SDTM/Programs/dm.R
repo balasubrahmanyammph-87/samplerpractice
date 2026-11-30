@@ -109,11 +109,6 @@ dthdtc <- eos |> filter(eoscat=="End of Study" & eoterm=="Death") |>
                      
 #### --armcd &  ---arm 
 
-#Join enrlment.randno (nonmissing and nonempty) to rand.rand_id. Take rand.tx_cd. 
-#If parsed enrldt_raw is missing, set SCRNFAIL; 
-#else if parsed randdt_raw is missing, set NOTASSGN; otherwise retain tx_cd.
-
-
 armcd0 <- dplyr::left_join(enrlment,rand,by=join_by(randno==rand_id)) |> 
           convert_blanks_to_na() |> 
            mutate( ARMCD=case_when(is.na(enrldt_raw)~"SCRNFAIL",
