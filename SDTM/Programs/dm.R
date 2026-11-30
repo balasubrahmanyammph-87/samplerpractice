@@ -131,11 +131,6 @@ armcd0 <- dplyr::left_join(enrlment,rand,by=join_by(randno==rand_id)) |>
              
                   ) |> select(USUBJID,ARMCD,ARM)
 
-### Look up the selected first exposure IPADMIN.ipboxid in box.kitid. 
-#### Use ACTIVE or PBO from box.content; otherwise leave missing. 
-#### In order, override to SCRNFAIL if parsed enrollment date is missing, NOTASSGN if parsed randomization date is missing, or
-#### NOTTRT if RFXSTDTC is missing.
-  
 BOX0 <- box |> admiral::convert_blanks_to_na() |> dplyr::mutate(ACTARMCD=dplyr::case_when(!is.na(content) &content=="ACTIVE"~"ACTIVE",
                                                                                           !is.na(content) &content=="PBO"~"PBO"
                                                                                           )
